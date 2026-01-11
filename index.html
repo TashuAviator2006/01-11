@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ghost Super Aviator Signal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap');
+
+    :root{
+      --bg:#000814;
+      --card:#11182a;
+      --neon:#00f7ff;
+      --ink:#e6fffb;
+    }
+
+    body{
+      background:var(--bg);
+      color:var(--ink);
+      font-family:Orbitron,system-ui,Segoe UI,Arial;
+      text-align:center;
+      padding:26px;
+      margin:0;
+    }
+
+    h1{
+      font-size:24px;
+      margin:0 0 18px;
+      text-shadow:0 0 15px var(--neon);
+    }
+
+    .card{
+      max-width:760px;
+      margin:0 auto;
+      background:var(--card);
+      border:2px solid var(--neon);
+      border-radius:18px;
+      box-shadow:0 0 28px var(--neon);
+      padding:22px;
+    }
+
+    .row{margin:6px 0}
+    .label{opacity:.9}
+
+    button{
+      background:var(--neon);
+      color:#001018;
+      border:0;
+      border-radius:14px;
+      padding:14px 26px;
+      font-weight:700;
+      box-shadow:0 0 18px var(--neon);
+      cursor:pointer;
+      margin-top:18px;
+    }
+
+    .status{
+      margin-top:12px;
+      min-height:24px;
+      color:var(--neon);
+      text-shadow:0 0 10px var(--neon);
+    }
+
+    .lock{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:100vh;
+      flex-direction:column;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- MAIN APP -->
+<div id="app" style="display:none">
+  <h1>👻 Ghost Super Aviator Signal</h1>
+
+  <div class="card">
+    <div class="row"><span class="label">Status:</span> ACTIVE</div>
+    <div class="row"><span class="label">Mode:</span> SUPER</div>
+    <div class="row">
+      <span class="label">Remaining Time:</span>
+      <span id="timeLeft">--</span>
+    </div>
+
+    <button onclick="generateSignal()">GET SIGNAL</button>
+    <div class="status" id="statusText"></div>
+  </div>
+</div>
+
+<!-- LOCK SCREEN -->
+<div id="lock" class="lock" style="display:none">
+  <h1>🔒 APP LOCKED</h1>
+  <p>Trial expired<br>Contact Admin</p>
+</div>
+
+<script>
+  const SERVER = "https://YOUR_SERVER_URL/check?key=SECRET123";
+
+  fetch(SERVER)
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === "ALLOW") {
+        document.getElementById("app").style.display = "block";
+        if (data.remainingHours) {
+          document.getElementById("timeLeft").innerText =
+            data.remainingHours + " hrs";
+        }
+      } else {
+        document.getElementById("lock").style.display = "flex";
+      }
+    })
+    .catch(() => {
+      document.getElementById("lock").style.display = "flex";
+    });
+
+  function generateSignal(){
+    const odd = (Math.random() * 15 + 5).toFixed(2);
+    const time = new Date().toLocaleTimeString();
+
+    document.getElementById("statusText").innerHTML =
+      `🎯 ${odd}x <br> ⏰ ${time}`;
+  }
+</script>
+
+</body>
+</html>
